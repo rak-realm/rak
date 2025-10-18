@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rak Realm - Official Music & Community</title>
+    <style>
+        /* === GLOBAL STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === UTILITY CLASSES === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* === FEATURES SECTION === */
+        .features {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* === DISCORD BOT SECTION === */
+        .discord-bot {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .bot-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .commands-list {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .command-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .command-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .command-name {
+            color: var(--primary);
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        .command-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* === SOCIAL MEDIA SECTION === */
+        .social-media {
+            padding: 6rem 0;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .platform-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .bot-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary) }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🎵</div>
+                    <span class="gradient-text">Rak Realm</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#discord">Discord Bot</a>
+                    <a href="#social">Social Media</a>
+                    <a href="#" class="btn-primary">Join Discord</a>
+                </div>
+                
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <div class="hero-badge">
+                    <span>⭐</span> Official Rak Realm Community
+                </div>
+                
+                <h1 class="hero-title">
+                    Welcome to <span class="gradient-text typewriter">Rak Realm</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Experience the ultimate music community with advanced Discord features, 
+                    exclusive content, and a vibrant community of music lovers.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Music Releases</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Join Discord</a>
+                    <a href="#features" class="btn-secondary">Explore Features</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Powerful <span class="gradient-text">Features</span></h2>
+                <p class="section-subtitle">
+                    Discover the amazing features that make Rak Realm Discord bot the ultimate choice for your community
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">Welcome System</h3>
+                    <p class="feature-description">
+                        Advanced welcome messages with DM support, custom images, and personalized greetings for new members.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Auto Roles</h3>
+                    <p class="feature-description">
+                        Smart role assignment system for active members and Rak fans based on activity and engagement.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Moderation</h3>
+                    <p class="feature-description">
+                        Powerful moderation tools with anti-spam, auto-timeout, kick, ban, and comprehensive safety features.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">Social Media Monitor</h3>
+                    <p class="feature-description">
+                        Track #RAK-Updates across all platforms and automatically post updates to your Discord.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🎫</div>
+                    <h3 class="feature-title">Ticket System</h3>
+                    <p class="feature-description">
+                        Professional support ticket system with categories, transcripts, and management tools.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">AI Artwork</h3>
+                    <p class="feature-description">
+                        Create stunning artwork using AI technology with various styles and customization options.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="section-header fade-in-up">
+                <a href="#" class="btn-primary">Add Bot to Your Server</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Bot Section -->
+    <section class="discord-bot" id="discord">
+        <div class="container">
+            <div class="bot-content">
+                <div class="fade-in-up">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div>🤖</div>
+                        <span style="color: var(--primary); font-weight: 600;">DISCORD BOT</span>
+                    </div>
+                    
+                    <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 1rem;">
+                        Advanced <span class="gradient-text">Discord Bot</span>
+                    </h2>
+                    
+                    <p style="font-size: 1.25rem; color: var(--gray); margin-bottom: 2rem; line-height: 1.6;">
+                        Powerful, feature-rich Discord bot designed specifically for Rak Realm community. 
+                        With 6 main features and multi-language support, it's the perfect companion for your server.
+                    </p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div>⚡</div>
+                            <span>Lightning Fast Performance</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div>🛡️</div>
+                            <span>24/7 Uptime & Reliability</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div>✨</div>
+                            <span>Easy to Use Commands</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#" class="btn-primary">Invite Bot</a>
+                        <a href="#" class="btn-secondary">View Documentation</a>
+                    </div>
+                </div>
+                
+                <div class="commands-list fade-in-up">
+                    <h3 style="text-align: center; margin-bottom: 2rem; font-size: 1.5rem; font-weight: 600;">Available Commands</h3>
+                    
+                    <div class="command-item">
+                        <code class="command-name">/set-welcome</code>
+                        <span class="command-desc">Configure welcome system</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/set-roles</code>
+                        <span class="command-desc">Setup auto roles</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/mod</code>
+                        <span class="command-desc">Moderation commands</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/social-m</code>
+                        <span class="command-desc">Social media monitoring</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/set-s-tag</code>
+                        <span class="command-desc">Set server tag</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/ai-art</code>
+                        <span class="command-desc">Create AI artwork</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/ticket-setup</code>
+                        <span class="command-desc">Setup ticket system</span>
+                    </div>
+                    <div class="command-item">
+                        <code class="command-name">/help</code>
+                        <span class="command-desc">Show all commands</span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700;">500+</div>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Servers</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700;">50K+</div>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Users</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700;">24/7</div>
+                            <div style="color: var(--gray); font-size: 0.9rem;">Online</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-media" id="social">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">Follow <span class="gradient-text">Rak Realm</span></h2>
+                <p class="section-subtitle">
+                    Stay updated with the latest music releases, behind-the-scenes content, and community updates across all platforms
+                </p>
+            </div>
+            
+            <div class="platforms-grid">
+                <!-- TikTok -->
+                <div class="platform-card fade-in-up">
+                    <div class="platform-icon">🎵</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">TikTok</h3>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">@rakmusic03</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div>👥</div>
+                        <span style="font-size: 0.9rem;">50K+ followers</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Follow Now</a>
+                </div>
+                
+                <!-- Instagram -->
+                <div class="platform-card fade-in-up">
+                    <div class="platform-icon">📷</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Instagram</h3>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">@ajkrakmusic</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div>👥</div>
+                        <span style="font-size: 0.9rem;">25K+ followers</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Follow Now</a>
+                </div>
+                
+                <!-- YouTube -->
+                <div class="platform-card fade-in-up">
+                    <div class="platform-icon">🎥</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">YouTube</h3>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">@officialrakmusic</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div>👥</div>
+                        <span style="font-size: 0.9rem;">100K+ followers</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Subscribe</a>
+                </div>
+                
+                <!-- Discord -->
+                <div class="platform-card fade-in-up">
+                    <div class="platform-icon">💬</div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Discord</h3>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">Rak Realm</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div>👥</div>
+                        <span style="font-size: 0.9rem;">500+ members</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Join Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div class="logo-icon">🎵</div>
+                        <span class="gradient-text" style="font-size: 1.5rem; font-weight: 700;">Rak Realm</span>
+                    </div>
+                    <p style="color: var(--gray); margin-bottom: 1rem; max-width: 400px;">
+                        The ultimate music community and Discord bot experience. Join thousands of music lovers 
+                        and experience the future of community engagement.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--gray);">
+                        <div>❤️</div>
+                        <span>Made with love by TRI TEAM</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem; font-weight: 600;">Quick Links</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="#home" style="color: var(--gray); text-decoration: none;">Home</a>
+                        <a href="#features" style="color: var(--gray); text-decoration: none;">Features</a>
+                        <a href="#discord" style="color: var(--gray); text-decoration: none;">Discord Bot</a>
+                        <a href="#social" style="color: var(--gray); text-decoration: none;">Social Media</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 1rem; font-weight: 600;">Support</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="#" style="color: var(--gray); text-decoration: none;">Documentation</a>
+                        <a href="#" style="color: var(--gray); text-decoration: none;">Community</a>
+                        <a href="#" style="color: var(--gray); text-decoration: none;">Contact</a>
+                        <a href="#" style="color: var(--gray); text-decoration: none;">Status</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div style="color: var(--gray);">
+                    © 2024 Rak Realm. All rights reserved.
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: var(--gray);">Developed by GHOSTTRI</span>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--gray); text-decoration: none;">📧</a>
+                        <a href="#" style="color: var(--gray); text-decoration: none;">🐱</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in-up elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        console.log('🚀 Rak Realm Website Loaded Successfully!');
+        console.log('🎵 Developed by GHOSTTRI - TRI TEAM');
+    </script>
+</body>
+</html>
